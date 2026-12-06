@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tchatchibara Dev · Portfolio</title>
+  <!-- Font Awesome & Google Fonts -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f9fafc;
+      color: #1e1e2f;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* HEADER / NAV */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .logo i {
+      background: none;
+      -webkit-text-fill-color: #3b3b6d;
+      margin-right: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #2d2d44;
+      transition: 0.2s;
+      font-size: 16px;
+    }
+
+    .nav-links a:hover {
+      color: #5d5dff;
+    }
+
+    .btn-github {
+      background: #1e1e2f;
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: 0.25s;
+      text-decoration: none;
+    }
+
+    .btn-github i {
+      font-size: 18px;
+    }
+
+    .btn-github:hover {
+      background: #2d2d44;
+      transform: scale(1.02);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 60px 0 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 20px;
+    }
+
+    .hero-badge {
+      background: #e6e6ff;
+      color: #3b3b6d;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-block;
+    }
+
+    .hero h1 {
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 800px;
+      letter-spacing: -1.5px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(145deg, #4a4aff, #8a2be2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: #4a4a6a;
+      max-width: 600px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: #1e1e2f;
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: #6b6b8a;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .section-sub {
+      color: #6b6b8a;
+      margin-bottom: 40px;
+      font-size: 18px;
+    }
+
+    /* PROJETS GRID */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      margin: 40px 0 70px;
+    }
+
+    .project-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+      transition: 0.25s ease;
+      border: 1px solid #eeeef5;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 30px 40px -15px rgba(80, 80, 200, 0.15);
+      border-color: #d0d0ff;
+    }
+
+    .project-icon {
+      font-size: 40px;
+      margin-bottom: 18px;
+      background: #f2f2ff;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 20px;
+      color: #4a4aff;
+    }
+
+    .project-card h3 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: -0.3px;
+    }
+
+    .project-desc {
+      color: #4f4f6f;
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .tag {
+      background: #f0f0fa;
+      color: #3b3b6d;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 30px;
+      letter-spacing: 0.2px;
+    }
+
+    .project-link {
+      text-decoration: none;
+      color: #4a4aff;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      margin-top: auto;
+      transition: 0.2s;
+    }
+
+    .project-link i {
+      transition: 0.2s;
+    }
+
+    .project-link:hover i {
+      transform: translateX(5px);
+    }
+
+    .badge-creation {
+      background: #fff1d6;
+      color: #b85e00;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 30px;
+      display: inline-block;
+      margin-left: 12px;
+      vertical-align: middle;
+    }
+
+    /* SECTION GITHUB */
+    .github-section {
+      background: #ffffff;
+      border-radius: 40px;
+      padding: 50px 40px;
+      margin: 40px 0 70px;
+      border: 1px solid #eaeaf5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      background: linear-gradient(135deg, #fafaff 0%, #ffffff 100%);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.02);
+    }
+
+    .github-content h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .github-content p {
+      color: #55557a;
+      margin-bottom: 24px;
+      max-width: 500px;
+      font-size: 16px;
+    }
+
+    .github-btn {
+      background: #1e1e2f;
+      color: white;
+      text-decoration: none;
+      padding: 14px 32px;
+      border-radius: 60px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      transition: 0.25s;
+      font-size: 16px;
+    }
+
+    .github-btn i {
+      font-size: 22px;
+    }
+
+    .github-btn:hover {
+      background: #2d2d44;
+      transform: scale(1.02);
+    }
+
+    .github-logo i {
+      font-size: 100px;
+      color: #e0e0f0;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 40px 0 30px;
+      color: #7a7a9a;
+      border-top: 1px solid #e2e2ef;
+      font-size: 15px;
+    }
+
+    footer a {
+      color: #3b3b6d;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 36px;
+      }
+      .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .nav-links {
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .github-section {
+        padding: 30px 24px;
+      }
+      .github-logo {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-code"></i> Tchatchibara Dev
+      </div>
+      <div class="nav-links">
+        <a href="#projets">Projets</a>
+        <a href="#github">GitHub</a>
+        <a href="https://github.com/jockerexodusweb" target="_blank" class="btn-github">
+          <i class="fab fa-github"></i> jockerexodusweb
+        </a>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-badge">
+        <i class="fas fa-rocket" style="margin-right: 6px;"></i> Portfolio 2025
+      </div>
+      <h1>
+        Créatif & développeur <span>full‑stack</span><br>
+        basé sur l'innovation.
+      </h1>
+      <p>
+        Je conçois des applications web performantes, des outils utiles et des interfaces modernes.
+        Découvrez mes projets récents, dont <strong>Number Virtuelle</strong>, <strong>Phone Store</strong> et bien plus.
+      </p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">3+</span>
+          <span class="stat-label">Projets live</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1</span>
+          <span class="stat-label">En création</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">∞</span>
+          <span class="stat-label">Café consommé</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION PROJETS -->
+    <section id="projets">
+      <h2 class="section-title">Mes projets</h2>
+      <p class="section-sub">Des idées concrètes, du code et des résultats.</p>
+
+      <div class="projects-grid">
+        <!-- PROJET 1 : NUMBER VIRTUELLE -->
+        <div class="project-card">
+          <div class="project-icon">
+            <i class="fas fa-phone-alt"></i>
+          </div>
+          <h3>Number Virtuelle</h3>
+          <p class="project-desc">
+            Recevez de vrais SMS en ligne avec des numéros virtuels. Réception en temps réel, 
+            couverture multi-pays et interface ultra‑réactive. 100% gratuit, sans inscription.
+            Idéal pour les vérifications et tests.
+          </p>
+          <div class="project-tags">
+            <span class="tag">React</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">API SMS</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <a href="https://number-virtuelle.vercel.app" target="_blank" class="project-link">
+            Voir le projet <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- PROJET 2 : PHONE STORE -->
+        <div class="project-card">
+          <div class="project-icon">
+            <i class="fas fa-mobile-alt"></i>
+          </div>
+          <h3>Phone Store</h3>
+          <p class="project-desc">
+            Boutique en ligne moderne spécialisée dans les smartphones et accessoires. 
+            Interface épurée, fiches produits détaillées et navigation fluide. 
+            Déployé sur Vercel avec un design orienté conversion.
+          </p>
+          <div class="project-tags">
+            <span class="tag">Next.js</span>
+            <span class="tag">Tailwind</span>
+            <span class="tag">E-commerce</span>
+            <span class="tag">Vercel</span>
+          </div>
+          <a href="https://phone-store3.vercel.app" target="_blank" class="project-link">
+            Voir le projet <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+
+        <!-- PROJET 3 : TCHATCHIBARA SCHOOL (EN CRÉATION) -->
+        <div class="project-card">
+          <div class="project-icon">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <h3>
+            Tchatchibara School
+            <span class="badge-creation">En création</span>
+          </h3>
+          <p class="project-desc">
+            Plateforme éducative en cours de développement. 
+            Objectif : offrir des cours et ressources pour apprendre le développement web 
+            et les technologies modernes. Restez connectés pour la sortie !
+          </p>
+          <div class="project-tags">
+            <span class="tag">Éducation</span>
+            <span class="tag">React</span>
+            <span class="tag">Firebase</span>
+            <span class="tag">Prochainement</span>
+          </div>
+          <a href="#" class="project-link" style="opacity: 0.8; cursor: default;" onclick="return false;">
+            Bientôt disponible <i class="fas fa-hourglass-half"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION GITHUB -->
+    <section id="github">
+      <div class="github-section">
+        <div class="github-content">
+          <h2><i class="fab fa-github" style="margin-right: 10px;"></i> Compte GitHub</h2>
+          <p>
+            Retrouvez l'ensemble de mon code source, contributions et expérimentations 
+            sur <strong>jockerexodusweb</strong>. N'hésitez pas à explorer les dépôts et à 
+            mettre une étoile si un projet vous plaît.
+          </p>
+          <a href="https://github.com/jockerexodusweb" target="_blank" class="github-btn">
+            <i class="fab fa-github"></i> jockerexodusweb
+          </a>
+        </div>
+        <div class="github-logo">
+          <i class="fab fa-github"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>
+        © 2026 Tchatchibara Dev — Conçu avec <i class="fas fa-heart" style="color: #ff4d6d;"></i> et beaucoup de café.
+        <br
+        <a href="https://github.com/jockerexodusweb" target="_blank">github.com/jockerexodusweb</a>
+      </p>
+    </footer>
+  </div>
+
+  <!-- Petit script pour le lissage des ancres (déjà géré par scroll-behavior) -->
+  <script>
+    // Optionnel : mettre à jour l'année dynamiquement
+    // déjà 2025 dans le footer, mais on peut laisser
+  </script>
+</body>
+    </html>
